@@ -1,0 +1,62 @@
+{
+    "incident": {
+        "IncidentNumber": 4821,
+        "Title": "Sign-in from anonymous IP followed by suspicious inbox rule",
+        "Severity": "High",
+        "Status": "New",
+        "Entities": {
+            "user": "j.doe@contoso.com",
+            "ip": "185.220.101.47"
+        },
+        "Alerts": [
+            "Anonymous IP address sign-in (Entra ID Protection)",
+            "Suspicious inbox forwarding rule created (Defender for Cloud Apps)"
+        ]
+    },
+    "verdict": "LIKELY TRUE POSITIVE",
+    "failed_logins": 2,
+    "successful_logins": 2,
+    "ip_reputation": {
+        "verdict": "malicious",
+        "tags": [
+            "tor-exit-node"
+        ],
+        "source": "mock-ti"
+    },
+    "suspicious_activities": [
+        {
+            "TimeGenerated": "2026-12-01T02:15:30Z",
+            "UserId": "j.doe@contoso.com",
+            "Operation": "New-InboxRule",
+            "ClientIP": "185.220.101.47",
+            "Parameters": "ForwardTo=ext.collector@proton.me; DeleteMessage=True"
+        }
+    ],
+    "audit_actions": [
+        {
+            "action": "Reset user password",
+            "target": "j.doe@contoso.com",
+            "justification": "Investigate possible account compromise",
+            "status": "PENDING_ANALYST_APPROVAL"
+        },
+        {
+            "action": "Revoke active sessions",
+            "target": "j.doe@contoso.com",
+            "justification": "Prevent continued unauthorized access",
+            "status": "PENDING_ANALYST_APPROVAL"
+        },
+        {
+            "action": "Review inbox forwarding rules",
+            "target": "j.doe@contoso.com",
+            "justification": "Check for unauthorized email forwarding",
+            "status": "PENDING_ANALYST_APPROVAL"
+        },
+        {
+            "action": "Investigate suspicious IP",
+            "target": "185.220.101.47",
+            "justification": "Review threat intelligence findings",
+            "status": "PENDING_ANALYST_APPROVAL"
+        }
+    ],
+    "generated_at": "2026-12-05T22:32:55.620735"
+}
